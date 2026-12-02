@@ -24,10 +24,11 @@ Catholic Wallpaper is an Android app with a daily Catholic Bible verse and sacre
 
 ## Built With
 
-- HTML
-- CSS
-- GitHub
-- Cloudflare Pages
+- A single static `index.html` (HTML, CSS, a little vanilla JavaScript), no build step
+- Google Fonts (Cormorant Garamond and Inter) and inline SVG icons
+- Open Graph and Twitter preview image (`images/og-image.jpg`), JSON-LD structured data, `robots.txt`, `sitemap.xml`
+- Accessibility: skip link, visible focus styles, alt text, and `prefers-reduced-motion` support
+- Hosted on Cloudflare Pages, deployed from GitHub
 
 ## App Technology
 

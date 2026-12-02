@@ -1,603 +1,826 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Koval Apps | Catholic Wallpaper</title>
-
+  <title>Catholic Wallpaper: Daily Bible Verse, Saint of the Day &amp; Rosary | Koval Apps</title>
   <meta name="description" content="Catholic Wallpaper for Android: a daily Catholic Bible verse with sacred art, Saint of the Day, a step-by-step Rosary, novenas, prayers, a home-screen widget, and reminders for holy days and Lent. In English and Spanish." />
   <meta name="author" content="Koval Apps" />
+  <meta name="theme-color" content="#120c1e" />
+  <link rel="canonical" href="https://kovalapps.com/" />
 
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/app-icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="images/app-icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/app-icon-180.png" />
+
+  <!-- Social preview -->
+  <meta property="og:site_name" content="Koval Apps" />
   <meta property="og:title" content="Catholic Wallpaper by Koval Apps" />
   <meta property="og:description" content="Daily Bible verse with sacred art, Saint of the Day, Rosary, novenas, prayers, and liturgical reminders. In English and Spanish." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://kovalapps.com" />
+  <meta property="og:url" content="https://kovalapps.com/" />
+  <meta property="og:image" content="https://kovalapps.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Catholic Wallpaper app showing the daily verse and Saint of the Day" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Catholic Wallpaper by Koval Apps" />
+  <meta name="twitter:description" content="Daily Bible verse with sacred art, Saint of the Day, Rosary, novenas, and prayers for Android." />
+  <meta name="twitter:image" content="https://kovalapps.com/images/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="images/saint-of-the-day.jpg" />
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kovalapps.com/#org",
+        "name": "Koval Apps",
+        "url": "https://kovalapps.com/",
+        "logo": "https://kovalapps.com/images/app-icon-512.png",
+        "email": "support@kovalapps.com"
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Catholic Wallpaper",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "inLanguage": ["en", "es"],
+        "description": "A daily Catholic Bible verse with sacred art, Saint of the Day, a step-by-step Rosary, novenas, prayers, a home-screen widget, and reminders for the Church year.",
+        "image": "https://kovalapps.com/images/og-image.jpg",
+        "screenshot": [
+          "https://kovalapps.com/images/saint-of-the-day.jpg",
+          "https://kovalapps.com/images/season-colors.jpg",
+          "https://kovalapps.com/images/rosary.jpg"
+        ],
+        "installUrl": "https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible",
+        "url": "https://kovalapps.com/",
+        "publisher": { "@id": "https://kovalapps.com/#org" }
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
-      --bg: #0b0b10;
-      --text: #f5f5f7;
-      --muted: #b8b8c3;
+      --bg: #0b0910;
+      --bg-2: #120c1e;
+      --surface: rgba(255, 255, 255, .045);
+      --surface-2: rgba(255, 255, 255, .08);
+      --text: #f6f3fb;
+      --muted: #b9b3c7;
       --accent: #b57cff;
-      --accent2: #d7b7ff;
-      --border: rgba(255, 255, 255, .12);
-      --shadow: 0 20px 60px rgba(0, 0, 0, .35);
+      --accent-2: #d7b7ff;
+      --gold: #e0c27a;
+      --border: rgba(255, 255, 255, .11);
+      --shadow: 0 30px 80px rgba(0, 0, 0, .45);
+      --radius: 22px;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(circle at top, #23153d 0%, var(--bg) 40%, #050507 100%);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
       color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(1200px 700px at 80% -10%, rgba(120, 70, 210, .35), transparent 60%),
+        radial-gradient(900px 600px at -10% 20%, rgba(224, 194, 122, .08), transparent 60%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 45%, #060509 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
+    img { max-width: 100%; display: block; }
     a { color: inherit; }
+    svg { flex-shrink: 0; }
 
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    /* ---------- Accessibility ---------- */
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 10px 16px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
+    /* ---------- Liturgical color strip ---------- */
+    .season-strip { display: flex; height: 4px; }
+    .season-strip span { flex: 1; }
+
+    /* ---------- Header ---------- */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(14px);
-      background: rgba(8, 8, 12, .78);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(16px);
+      -webkit-backdrop-filter: saturate(140%) blur(16px);
+      background: rgba(10, 8, 15, .72);
       border-bottom: 1px solid var(--border);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 0;
-    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .01em; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 6px 18px rgba(0,0,0,.4); }
+    .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent), #6f45ff);
-      color: white;
-      font-weight: 900;
-      box-shadow: var(--shadow);
-    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color .15s ease; }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
+    /* ---------- Buttons ---------- */
     .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, .06);
-      transition: transform .18s ease, background .18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
     }
-
-    .button:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, .1);
-    }
-
+    .button:hover { transform: translateY(-2px); background: var(--surface-2); }
     .button.primary {
-      background: linear-gradient(135deg, var(--accent), #7b4dff);
-      color: white;
-      border: 0;
+      color: #fff; border: 0;
+      background: linear-gradient(135deg, #b57cff, #7b4dff);
+      box-shadow: 0 10px 30px rgba(123, 77, 255, .35);
     }
+    .button.primary:hover { box-shadow: 0 14px 40px rgba(123, 77, 255, .5); }
+    .button.small { padding: 9px 16px; font-size: 14px; }
+    .button svg { width: 18px; height: 18px; }
 
-    .hero {
-      padding: 80px 0 60px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 48px;
-      align-items: center;
-    }
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 72px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 
     .eyebrow {
-      color: var(--accent2);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 8px; border-radius: 999px;
+      background: rgba(224, 194, 122, .1); border: 1px solid rgba(224, 194, 122, .28);
+      color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .02em;
+      margin-bottom: 26px;
     }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(224,194,122,.2); }
 
     h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.02;
-      margin: 0 0 20px;
-      letter-spacing: -2.5px;
+      font-size: clamp(52px, 8vw, 92px);
+      line-height: .98; margin: 0 0 24px; font-weight: 700;
+    }
+    h1 em {
+      font-style: italic; font-weight: 500;
+      background: linear-gradient(120deg, var(--accent-2), var(--gold));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 20px;
-      max-width: 660px;
-      margin: 0 0 28px;
+    .hero-lead { color: var(--muted); font-size: 19px; max-width: 560px; margin: 0 0 32px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .play-badge img { height: 58px; width: auto; margin: -8px -10px; }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--muted); font-size: 14px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta svg { width: 18px; height: 18px; color: var(--gold); }
+
+    .phones { position: relative; height: 620px; }
+    .phone {
+      position: absolute; width: 270px; aspect-ratio: 1080 / 2424;
+      padding: 9px; border-radius: 40px;
+      background: linear-gradient(160deg, #2a2338, #121018);
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; }
+    .phone.back { left: 4%; top: 46px; transform: rotate(-8deg); opacity: .9; }
+    .phone.front { right: 4%; top: 0; transform: rotate(5deg); }
+    .halo {
+      position: absolute; inset: 10% 0 auto 20%; height: 70%;
+      background: radial-gradient(closest-side, rgba(224,194,122,.28), rgba(181,124,255,.12) 55%, transparent);
+      filter: blur(20px); pointer-events: none;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
-    }
+    /* ---------- Verse band ---------- */
+    .verse-band { padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(255,255,255,.02); }
+    .verse-band blockquote { margin: 0 auto; max-width: 820px; text-align: center; }
+    .verse-band p { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.3; margin: 0 0 10px; }
+    .verse-band cite { font-style: normal; color: var(--gold); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
 
-    .phone-card {
-      background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
-      border: 1px solid var(--border);
-      border-radius: 38px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      max-width: 365px;
-      margin-left: auto;
-    }
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; }
+    .section-head { max-width: 760px; margin-bottom: 48px; }
+    .kicker { color: var(--accent-2); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+    .section-title { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+    .section-lead { color: var(--muted); font-size: 18px; margin: 0; }
 
-    .phone-screen {
-      border-radius: 28px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.1);
-      background: #000;
-    }
+    /* ---------- Stats ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .stat { background: var(--bg-2); padding: 28px 24px; text-align: center; }
+    .stat b { display: block; font-family: var(--serif); font-size: 46px; line-height: 1; font-weight: 700; color: var(--text); }
+    .stat span { color: var(--muted); font-size: 14px; }
 
-    .phone-image {
-      width: 100%;
-      display: block;
-      border-radius: 28px;
-    }
-
-    section {
-      padding: 74px 0;
-    }
-
-    .section-title {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.1;
-      margin: 0 0 16px;
-      letter-spacing: -1.2px;
-    }
-
-    .section-lead {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 780px;
-      margin: 0 0 34px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    /* ---------- Features ---------- */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
-      background: rgba(255,255,255,.055);
+      position: relative; padding: 28px; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
     }
-
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    .card p {
-      color: var(--muted);
-      margin: 0;
-    }
-
+    .card:hover { transform: translateY(-4px); border-color: rgba(181,124,255,.4); }
+    .card h3 { font-size: 25px; margin: 0 0 8px; line-height: 1.15; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
     .icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(181,124,255,.16);
-      margin-bottom: 18px;
-      font-size: 22px;
+      width: 50px; height: 50px; display: grid; place-items: center; margin-bottom: 20px;
+      border-radius: 15px; color: var(--accent-2);
+      background: linear-gradient(135deg, rgba(181,124,255,.2), rgba(224,194,122,.08));
+      box-shadow: inset 0 0 0 1px rgba(181,124,255,.25);
     }
+    .icon svg { width: 26px; height: 26px; }
 
-    .story {
-      background: linear-gradient(135deg, rgba(181,124,255,.12), rgba(255,255,255,.03));
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* ---------- Spotlight (Saint of the Day) ---------- */
+    .spotlight { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    .spotlight .phone { position: relative; margin: 0 auto; transform: none; width: 300px; }
+    .checklist { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+    .checklist li { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); }
+    .checklist li b { color: var(--text); font-weight: 600; }
+    .checklist svg { width: 22px; height: 22px; color: var(--gold); margin-top: 2px; }
+
+    /* ---------- Screenshots ---------- */
+    .shots {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 250px; gap: 22px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 26px;
+      scrollbar-width: thin; scrollbar-color: rgba(181,124,255,.5) transparent;
     }
-
-    .screens-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin-top: 40px;
+    .shots::-webkit-scrollbar { height: 8px; }
+    .shots::-webkit-scrollbar-thumb { background: rgba(181,124,255,.4); border-radius: 8px; }
+    .shot { scroll-snap-align: start; margin: 0; }
+    .shot .frame {
+      padding: 7px; border-radius: 32px; aspect-ratio: 1080 / 2424;
+      background: linear-gradient(160deg, #2a2338, #121018);
+      box-shadow: 0 18px 50px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.1);
+      transition: transform .25s ease;
     }
+    .shot:hover .frame { transform: translateY(-6px); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
+    .shot figcaption { padding: 16px 4px 0; }
+    .shot h3 { font-size: 22px; margin: 0 0 4px; }
+    .shot p { color: var(--muted); font-size: 14px; margin: 0; }
+    .shots-hint { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .shots-hint svg { width: 16px; height: 16px; }
 
-    .screen-card {
-      background: rgba(255,255,255,.05);
-      padding: 20px;
-      border-radius: 25px;
-      border: 1px solid rgba(255,255,255,.1);
-      text-align: center;
-    }
-
-    .screen-card img {
-      width: 100%;
-      border-radius: 20px;
-      margin-bottom: 15px;
-      display: block;
-    }
-
-    .screen-card h3 {
-      margin: 8px 0;
-    }
-
-    .screen-card p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .tech-pill {
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.06);
+    /* ---------- Story ---------- */
+    .story-card {
+      padding: clamp(32px, 5vw, 64px); border-radius: 28px;
+      background: linear-gradient(135deg, rgba(181,124,255,.14), rgba(224,194,122,.06));
       border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      text-align: center;
+    }
+    .story-card p { color: var(--muted); font-size: 18px; max-width: 820px; margin: 0; }
+
+    /* ---------- FAQ ---------- */
+    .faq { display: grid; gap: 12px; max-width: 860px; }
+    .faq details { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); transition: background .2s ease; }
+    .faq details[open] { background: var(--surface-2); }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-weight: 600; font-size: 17px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary svg { width: 20px; height: 20px; color: var(--accent-2); transition: transform .2s ease; }
+    .faq details[open] summary svg { transform: rotate(45deg); }
+    .faq details p { margin: 0; padding: 0 24px 22px; color: var(--muted); }
+
+    /* ---------- Technology ---------- */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tech-pill {
+      padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 34px 0;
-      color: var(--muted);
+    /* ---------- CTA ---------- */
+    .cta {
+      text-align: center; padding: clamp(40px, 6vw, 72px) 24px; border-radius: 32px;
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(224,194,122,.18), transparent 70%),
+        linear-gradient(135deg, rgba(181,124,255,.2), rgba(123,77,255,.08));
+      border: 1px solid rgba(181,124,255,.3);
+    }
+    .cta img.app-icon { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 22px; box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+    .cta .section-lead { margin: 0 auto 28px; max-width: 560px; }
+    .cta .hero-actions { justify-content: center; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(--muted); font-size: 14px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ---------- Scroll reveal (only when JS is on and motion is allowed) ---------- */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    .js .grid .reveal:nth-child(3n+2) { transition-delay: .08s; }
+    .js .grid .reveal:nth-child(3n+3) { transition-delay: .16s; }
+
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    .phone.front { animation: float 7s ease-in-out infinite; }
+    .phone.back { animation: float 8s ease-in-out -3s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
     }
 
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero { padding-top: 56px; }
+      .hero-grid, .spotlight { grid-template-columns: 1fr; gap: 40px; }
+      .phones { height: 540px; max-width: 460px; margin: 0 auto; width: 100%; }
+      .phone { width: 230px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links .hide-mobile { display: none; }
+      .spotlight .phone { order: 2; }
     }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .grid,
-      .screens-grid,
-      .tech-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .phone-card {
-        margin: 0 auto;
-      }
-
-      .nav-links {
-        display: none;
-      }
+    @media (max-width: 620px) {
+      section { padding: 72px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .phones { height: 450px; }
+      .phone { width: 190px; padding: 7px; border-radius: 30px; }
+      .phone img { border-radius: 24px; }
+      .phone.back { left: 0; }
+      .phone.front { right: 0; }
+      .shots { grid-auto-columns: 72%; }
+      .hero-lead { font-size: 17px; }
+      .brand small { display: none; }
     }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline SVG icon set (line icons, 24x24, inherit currentColor) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" />
+      </symbol>
+      <symbol id="i-saint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="4" rx="5" ry="1.6" />
+        <circle cx="12" cy="10" r="3.2" />
+        <path d="M5 21c.6-4 3.3-6.5 7-6.5s6.4 2.5 7 6.5" />
+      </symbol>
+      <symbol id="i-rosary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="9" r="6.5" stroke-dasharray="0.1 3.1" stroke-width="2.6" />
+        <path d="M12 15.5v2.5" />
+        <path d="M12 18v4M10.3 19.7h3.4" />
+      </symbol>
+      <symbol id="i-candle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5c1.6 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .4-2.2 2-4z" />
+        <rect x="8.5" y="10" width="7" height="11" rx="1" />
+        <path d="M6 21h12" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+        <path d="M12 12.5v5M10 14.3h4" />
+      </symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.7 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z" />
+        <circle cx="7.5" cy="11" r="1.2" /><circle cx="10" cy="7" r="1.2" /><circle cx="14.5" cy="7" r="1.2" />
+      </symbol>
+      <symbol id="i-widget" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <rect x="8.5" y="5.5" width="7" height="5" rx="1" />
+        <path d="M8.5 13.5h7M8.5 16h4.5" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />
+        <path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+        <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" />
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M8 12.3l2.7 2.7L16.2 9.5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M4.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.6-9.7zM15.3 13.1l2.9 2.9-11.2 6.4c-.4.2-.8.3-1.1.2zM15.3 10.9L6 1.3c.3-.1.7 0 1.1.2L18.2 8zM19.4 8.7l2.5 1.4c.8.5.8 1.3 0 1.8l-2.5 1.4-3-3.2z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="season-strip" aria-hidden="true">
+    <span style="background:#6b3fa0"></span>
+    <span style="background:#e6c35c"></span>
+    <span style="background:#2e7d4f"></span>
+    <span style="background:#d9879f"></span>
+    <span style="background:#a3242e"></span>
+    <span style="background:#f4efe4"></span>
+  </div>
+
   <header>
     <div class="container">
-      <nav>
-        <div class="brand">
-          <div class="brand-mark">K</div>
-          <span>Koval Apps</span>
-        </div>
+      <nav aria-label="Main">
+        <a class="brand" href="#top" aria-label="Koval Apps home">
+          <img src="images/app-icon-180.png" alt="" width="38" height="38" />
+          <span>Koval Apps<small>Catholic Wallpaper</small></span>
+        </a>
 
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#screenshots">Screenshots</a>
-          <a href="#technology">Technology</a>
-          <a href="#story">Story</a>
-          <a href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">Google Play</a>
+          <a class="hide-mobile" href="#features">Features</a>
+          <a class="hide-mobile" href="#screenshots">Screenshots</a>
+          <a class="hide-mobile" href="#faq">FAQ</a>
+          <a class="hide-mobile" href="#technology">Technology</a>
+          <a class="button primary small" href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-play" /></svg>Get the app
+          </a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Now available on Google Play</div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Now on Google Play</div>
 
-          <h1>Catholic Wallpaper</h1>
+          <h1>Catholic <em>Wallpaper</em></h1>
 
-          <p>
+          <p class="hero-lead">
             A daily Catholic Bible verse with sacred art, Saint of the Day, a step-by-step Rosary,
             novenas, and reminders for the Church year. Right on your home screen, in English and Spanish.
           </p>
 
           <div class="hero-actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">
-              Download on Google Play
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">
+              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                   alt="Get it on Google Play" width="196" height="58" />
             </a>
+            <a class="button" href="#features">Explore features
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
 
-            <a class="button" href="#technology">View technology</a>
+          <div class="hero-meta">
+            <span><svg aria-hidden="true"><use href="#i-lock" /></svg>No ads, no subscription</span>
+            <span><svg aria-hidden="true"><use href="#i-globe" /></svg>English &amp; Español</span>
           </div>
         </div>
 
-        <div class="phone-card">
-          <div class="phone-screen">
-            <img
-              src="images/catholic-wallpaper-main.png"
-              alt="Catholic Wallpaper Android app showing a Catholic Bible verse wallpaper"
-              class="phone-image"
-            />
+        <div class="phones" aria-label="App screenshots">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="phone back">
+            <img src="images/season-colors.jpg" alt="Daily verse screen with sacred art and the violet Advent toolbar" width="1080" height="2424" />
+          </div>
+          <div class="phone front">
+            <img src="images/saint-of-the-day.jpg" alt="Saint of the Day screen with a portrait of Saint Edmund Campion" width="1080" height="2424" fetchpriority="high" />
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ================= VERSE ================= -->
+    <div class="verse-band">
+      <div class="container">
+        <blockquote class="reveal">
+          <p>“Thy word is a lamp to my feet, and a light to my paths.”</p>
+          <cite>Psalm 119:105</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- ================= STATS ================= -->
+    <section aria-label="At a glance" style="padding-bottom: 0;">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>365</b><span>days of saints &amp; feasts</span></div>
+          <div class="stat"><b>20</b><span>Rosary mysteries</span></div>
+          <div class="stat"><b>2</b><span>languages</span></div>
+          <div class="stat"><b>0</b><span>ads, ever</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
     <section id="features">
       <div class="container">
-        <h2 class="section-title">Faith-centered features for every day</h2>
-
-        <p class="section-lead">
-          Catholic Wallpaper keeps Scripture, the saints, and prayer close throughout the day,
-          with meaningful artwork, gentle reminders, and simple tools to share your faith.
-        </p>
+        <div class="section-head reveal">
+          <p class="kicker">Features</p>
+          <h2 class="section-title">Faith-centered features for every day</h2>
+          <p class="section-lead">
+            Catholic Wallpaper keeps Scripture, the saints, and prayer close throughout the day,
+            with meaningful artwork, gentle reminders, and simple tools to share your faith.
+          </p>
+        </div>
 
         <div class="grid">
-          <div class="card">
-            <div class="icon">✝</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-cross" /></svg></div>
             <h3>Daily Scripture Wallpapers</h3>
             <p>A new Catholic Bible verse every day, paired with sacred artwork, on your Home Screen, Lock Screen, or both.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🙏</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-saint" /></svg></div>
             <h3>Saint of the Day</h3>
             <p>Each saint's life, path to sainthood, miracles, patronage, and a prayer, with a portrait. Search every saint in the calendar.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">📿</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-rosary" /></svg></div>
             <h3>Step-by-Step Rosary</h3>
             <p>Pray the Rosary one bead at a time, with today's mysteries, each prayer on screen, and decade beads that fill in as you go.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🕯</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-candle" /></svg></div>
             <h3>Novenas and Prayers</h3>
-            <p>Traditional prayers and novenas, including the St. Andrew Christmas Novena, with a daily reminder for each day of your novena.</p>
-          </div>
+            <p>Traditional prayers and novenas, including the St. Andrew Christmas Novena, with a reminder for each day of your novena.</p>
+          </article>
 
-          <div class="card">
-            <div class="icon">📅</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-calendar" /></svg></div>
             <h3>Reminders for the Church Year</h3>
             <p>Holy Days of Obligation, Ash Wednesday, Good Friday, the Fridays of Lent, and the feast days of your favorite saints.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🎨</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-palette" /></svg></div>
             <h3>Liturgical Season Colors</h3>
             <p>The app takes on the color of the season: violet for Advent and Lent, gold for Christmas and Easter, green in Ordinary Time.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">📱</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-widget" /></svg></div>
             <h3>Home-Screen Widget</h3>
             <p>See today's verse and Saint of the Day at a glance, right on your home screen.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">↗</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-share" /></svg></div>
             <h3>Save and Share</h3>
             <p>Save wallpapers, share verse images and saint cards, and keep favorite verses and saints in one place.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🔊</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-volume" /></svg></div>
             <h3>Read Aloud</h3>
             <p>Listen to the verse, the Saint of the Day, prayers, and novenas, with English and Spanish voices.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🔔</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-bell" /></svg></div>
             <h3>Daily Notifications</h3>
             <p>Get today's verse and Saint of the Day at the time you choose.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🌎</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-globe" /></svg></div>
             <h3>English and Español</h3>
             <p>The whole app, including verses, saints, and prayers, is available in English and Spanish.</p>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="icon">🔒</div>
+          <article class="card reveal">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-lock" /></svg></div>
             <h3>Private and Ad-Free</h3>
             <p>One-time purchase, no ads, no subscription. Your favorites and prayers stay on your phone.</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- ================= SPOTLIGHT ================= -->
+    <section aria-labelledby="spotlight-title" style="padding-top: 24px;">
+      <div class="container spotlight">
+        <div class="phone reveal">
+          <img src="images/rosary.jpg" alt="Step-by-step Rosary on the fourth Hail Mary of the first Sorrowful Mystery" width="1080" height="2424" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <p class="kicker">Pray along</p>
+          <h2 class="section-title" id="spotlight-title">The Rosary, one bead at a time</h2>
+          <p class="section-lead">
+            Today's mysteries are chosen for you. Each prayer appears on screen, and the beads fill in as you
+            pray, so you never lose your place.
+          </p>
+          <ul class="checklist">
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Joyful, Sorrowful, Glorious, and Luminous</b> mysteries, matched to the day of the week</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Every prayer on screen</b>, from the Apostles' Creed to the Hail, Holy Queen</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Read aloud</b> in English or Spanish, so you can pray hands-free</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREENSHOTS ================= -->
     <section id="screenshots">
       <div class="container">
-        <h2 class="section-title">App screenshots</h2>
-
-        <p class="section-lead">
-          The daily verse, Saint of the Day, the Rosary, novenas, the home-screen widget, and wallpaper tools.
-        </p>
-
-        <div class="screens-grid">
-          <div class="screen-card">
-            <img src="images/season-colors.jpg" alt="Catholic Wallpaper daily verse screen with the violet Advent toolbar" loading="lazy" />
-            <h3>Daily Scripture</h3>
-            <p>A new verse with sacred art each day, in the colors of the liturgical season.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/saint-of-the-day.jpg" alt="Saint of the Day screen showing a portrait of Saint Edmund Campion" loading="lazy" />
-            <h3>Saint of the Day</h3>
-            <p>A portrait, life story, miracles, patronage, and a prayer for each saint.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/rosary.jpg" alt="Step-by-step Rosary screen on the fourth Hail Mary of the first Sorrowful Mystery" loading="lazy" />
-            <h3>Step-by-step Rosary</h3>
-            <p>One prayer at a time, with today's mystery and beads that fill in as you pray.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/prayers.jpg" alt="Prayers screen with Rosary, Novenas, and Examination of Conscience" loading="lazy" />
-            <h3>Prayers</h3>
-            <p>Today's Rosary mysteries, traditional prayers, novenas, and an examination of conscience.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/novena.jpg" alt="St. Andrew Christmas Novena screen" loading="lazy" />
-            <h3>Novenas</h3>
-            <p>Start a novena and get a reminder for each day, like the St. Andrew Christmas Novena.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/widget.jpg" alt="Home-screen widget showing today's verse and Saint of the Day" loading="lazy" />
-            <h3>Home-screen widget</h3>
-            <p>Today's verse and Saint of the Day, right on your home screen.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/app-menu.jpg" alt="Catholic Wallpaper menu with Saint of the Day, Search Saints, Prayers, Past Verses, and Favorites" loading="lazy" />
-            <h3>Everything in one menu</h3>
-            <p>Saint of the Day, saint search, prayers, past verses, favorites, and wallpaper tools.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/share-screen.png" alt="Catholic Wallpaper sharing screen" loading="lazy" />
-            <h3>Share wallpapers</h3>
-            <p>Share Scripture wallpapers and saint cards through Messages, Gmail, WhatsApp, and more.</p>
-          </div>
-
-          <div class="screen-card">
-            <img src="images/set-daily-wallpaper.png" alt="Catholic Wallpaper set daily wallpaper screen" loading="lazy" />
-            <h3>Wallpaper setup</h3>
-            <p>Set the image as your Home Screen, Lock Screen, or both, and update it daily.</p>
-          </div>
+        <div class="section-head reveal">
+          <p class="kicker">Screenshots</p>
+          <h2 class="section-title">A closer look</h2>
+          <p class="section-lead">The daily verse, Saint of the Day, prayers, the widget, and wallpaper tools.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="story" class="story">
-      <div class="container">
-        <h2 class="section-title">Why I built it</h2>
+        <div class="shots" tabindex="0" aria-label="App screenshots, scroll horizontally">
+          <figure class="shot">
+            <div class="frame"><img src="images/season-colors.jpg" alt="Daily verse screen with the violet Advent toolbar" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Daily Scripture</h3><p>A new verse with sacred art, in the colors of the season.</p></figcaption>
+          </figure>
 
-        <p class="section-lead">
-          I noticed many Christian wallpaper apps paired verses with generic backgrounds
-          and lacked automation, personalization, and a more meaningful user experience.
-          Catholic Wallpaper was built to connect Scripture with devotional imagery while
-          giving users tools to set, save, share, and hear the daily verse. It has since grown
-          into a daily companion for Catholic prayer, with the saints, the Rosary, novenas,
-          and the rhythm of the liturgical year.
-        </p>
-      </div>
-    </section>
+          <figure class="shot">
+            <div class="frame"><img src="images/saint-of-the-day.jpg" alt="Saint of the Day screen showing Saint Edmund Campion" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Saint of the Day</h3><p>A portrait, life story, miracles, patronage, and a prayer.</p></figcaption>
+          </figure>
 
-    <section id="technology">
-      <div class="container">
-        <h2 class="section-title">Built with cloud and DevOps practices</h2>
+          <figure class="shot">
+            <div class="frame"><img src="images/prayers.jpg" alt="Prayers screen with Rosary, Novenas, and Examination of Conscience" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Prayers</h3><p>Traditional prayers, novenas, and an examination of conscience.</p></figcaption>
+          </figure>
 
-        <p class="section-lead">
-          This project combines Android development, serverless backend services,
-          infrastructure automation, CI/CD, and production release management.
-        </p>
+          <figure class="shot">
+            <div class="frame"><img src="images/novena.jpg" alt="St. Andrew Christmas Novena screen" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Novenas</h3><p>Start a novena and get a reminder for each day.</p></figcaption>
+          </figure>
 
-        <div class="tech-grid">
-          <div class="tech-pill">Kotlin</div>
-          <div class="tech-pill">Android SDK</div>
-          <div class="tech-pill">WorkManager</div>
-          <div class="tech-pill">Text-to-Speech</div>
-          <div class="tech-pill">Home-Screen Widget</div>
-          <div class="tech-pill">Google Play Billing</div>
-          <div class="tech-pill">Firebase Crashlytics</div>
-          <div class="tech-pill">Python</div>
-          <div class="tech-pill">AWS Lambda</div>
-          <div class="tech-pill">API Gateway</div>
-          <div class="tech-pill">DynamoDB</div>
-          <div class="tech-pill">Amazon S3</div>
-          <div class="tech-pill">EventBridge</div>
-          <div class="tech-pill">OpenAI</div>
-          <div class="tech-pill">Cloudflare</div>
-          <div class="tech-pill">Terraform</div>
-          <div class="tech-pill">GitHub Actions</div>
-          <div class="tech-pill">CI/CD</div>
+          <figure class="shot">
+            <div class="frame"><img src="images/widget.jpg" alt="Home-screen widget showing today's verse and Saint of the Day" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Home-screen widget</h3><p>Today's verse and saint, at a glance.</p></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="frame"><img src="images/past-verses.jpg" alt="Past Verses list with thumbnails of recent daily verses" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Past verses</h3><p>Missed a day? Look back at recent verses and their art.</p></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="frame"><img src="images/share.jpg" alt="Sharing a verse image from the app" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Share</h3><p>Send verse images and saint cards to friends and family.</p></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="frame"><img src="images/wallpaper-setup.jpg" alt="Set as wallpaper dialog with Home, Lock, or both screens" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Set as wallpaper</h3><p>Home Screen, Lock Screen, or both, updated daily.</p></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="frame"><img src="images/app-menu.jpg" alt="App menu with Saint of the Day, Search Saints, Prayers, Past Verses, and Favorites" width="1080" height="2424" loading="lazy" /></div>
+            <figcaption><h3>Everything in one menu</h3><p>Saints, prayers, past verses, favorites, and more.</p></figcaption>
+          </figure>
         </div>
+        <p class="shots-hint"><svg aria-hidden="true"><use href="#i-arrow" /></svg>Scroll for more</p>
       </div>
     </section>
 
-    <section>
+    <!-- ================= STORY ================= -->
+    <section id="story" style="padding-top: 24px;">
       <div class="container">
-        <div class="card">
-          <h2 class="section-title">Download Catholic Wallpaper</h2>
-
-          <p class="section-lead">
-            Available now on Google Play for Android devices. One-time purchase, no ads, no subscription.
+        <div class="story-card reveal">
+          <p class="kicker">The story</p>
+          <h2 class="section-title">Why I built it</h2>
+          <p>
+            I noticed many Christian wallpaper apps paired verses with generic backgrounds
+            and lacked automation, personalization, and a more meaningful user experience.
+            Catholic Wallpaper was built to connect Scripture with devotional imagery while
+            giving users tools to set, save, share, and hear the daily verse. It has since grown
+            into a daily companion for Catholic prayer, with the saints, the Rosary, novenas,
+            and the rhythm of the liturgical year.
           </p>
+        </div>
+      </div>
+    </section>
 
-          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">
-            Open in Google Play
-          </a>
+    <!-- ================= FAQ ================= -->
+    <section id="faq" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">FAQ</p>
+          <h2 class="section-title">Questions, answered</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>Is there a subscription or ads?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>No. Catholic Wallpaper is a one-time purchase on Google Play. There are no ads and no subscription.</p>
+          </details>
+          <details>
+            <summary>Which Bible translation does it use?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Verses come from the Catholic Bible, including the deuterocanonical books, in English and Spanish.</p>
+          </details>
+          <details>
+            <summary>Does the wallpaper change automatically?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Yes. Turn on the daily wallpaper and your Home Screen, Lock Screen, or both update with each new verse.</p>
+          </details>
+          <details>
+            <summary>Is it available on iPhone?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Catholic Wallpaper is currently available for Android on Google Play.</p>
+          </details>
+          <details>
+            <summary>What data does the app collect?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Your favorites, novenas, and settings stay on your phone. Anonymous crash reports help fix bugs. See the
+              <a href="https://kovalc.github.io/catholic-wallpaper-privacy/" target="_blank" rel="noopener">Privacy Policy</a> for details.</p>
+          </details>
+          <details>
+            <summary>How do I get help?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Email <a href="mailto:support@kovalapps.com">support@kovalapps.com</a>, or tap Contact Support in the app's About screen.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNOLOGY ================= -->
+    <section id="technology" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Under the hood</p>
+          <h2 class="section-title">Built with cloud and DevOps practices</h2>
+          <p class="section-lead">
+            This project combines Android development, serverless backend services,
+            infrastructure automation, CI/CD, and production release management.
+          </p>
+        </div>
+
+        <div class="tech-grid reveal">
+          <span class="tech-pill">Kotlin</span>
+          <span class="tech-pill">Android SDK</span>
+          <span class="tech-pill">WorkManager</span>
+          <span class="tech-pill">Text-to-Speech</span>
+          <span class="tech-pill">Home-Screen Widget</span>
+          <span class="tech-pill">Google Play Billing</span>
+          <span class="tech-pill">Firebase Crashlytics</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">AWS Lambda</span>
+          <span class="tech-pill">API Gateway</span>
+          <span class="tech-pill">DynamoDB</span>
+          <span class="tech-pill">Amazon S3</span>
+          <span class="tech-pill">EventBridge</span>
+          <span class="tech-pill">OpenAI</span>
+          <span class="tech-pill">Cloudflare</span>
+          <span class="tech-pill">Terraform</span>
+          <span class="tech-pill">GitHub Actions</span>
+          <span class="tech-pill">CI/CD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section style="padding-top: 24px;">
+      <div class="container">
+        <div class="cta reveal">
+          <img class="app-icon" src="images/app-icon-180.png" alt="" width="84" height="84" loading="lazy" />
+          <h2 class="section-title">Bring Scripture to your home screen</h2>
+          <p class="section-lead">Available now on Google Play for Android. One-time purchase, no ads, no subscription.</p>
+          <div class="hero-actions">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kovalapps.catholicbible" target="_blank" rel="noopener">
+              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                   alt="Get it on Google Play" width="196" height="58" loading="lazy" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -605,18 +828,31 @@
 
   <footer>
     <div class="container footer-row">
-      <div>© <span id="year"></span> Koval Apps. All rights reserved.</div>
+      <div>© <span id="year">2026</span> Koval Apps. All rights reserved.</div>
 
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer">
         <a href="mailto:support@kovalapps.com">Support</a>
         <a href="https://kovalc.github.io/catholic-wallpaper-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
         <a href="https://kovalc.github.io/catholic-wallpaper-terms/" target="_blank" rel="noopener">Terms of Service</a>
-      </div>
+      </nav>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll-reveal: only hide content when JS runs and the user allows motion.
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) return;
+      document.documentElement.classList.replace("no-js", "js");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    })();
   </script>
 </body>
 </html>
